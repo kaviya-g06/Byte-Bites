@@ -1,0 +1,30 @@
+{
+  "name": "byte-bites",
+  "version": "1.0.0",
+  "description": "Byte Bites is an online food ordering web application intended to let users explore restaurants, browse menus, add food items to their cart, place orders, and track order status.",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MCA-Commits/Byte-Bites.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MCA-Commits/Byte-Bites/issues"
+  },
+  "homepage": "https://github.com/MCA-Commits/Byte-Bites#readme",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

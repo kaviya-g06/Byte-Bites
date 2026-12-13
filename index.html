@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Try the Byte Bites food ordering demo in your browser.">
+    <title>Byte Bites | Food Ordering Demo</title>
+    <link rel="stylesheet" href="orders/assets/css/order.css">
+    <link rel="stylesheet" href="demo.css">
+    <script src="demo.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#top"><span class="brand-mark">B</span> Byte Bites</a>
+        <span class="header-caption">Interactive demo · no real payments</span>
+    </header>
+
+    <main class="page-shell" id="top">
+        <section class="page-heading">
+            <p class="eyebrow">Fresh food, made easy</p>
+            <h1>Order something delicious</h1>
+            <p>Choose a dish, check out, and try the simulated payment flow.</p>
+        </section>
+
+        <nav class="demo-navigation" aria-label="Demo navigation">
+            <button class="button button-secondary" type="button" data-view="menu-view" aria-current="page">Menu</button>
+            <button class="button button-secondary" type="button" data-view="cart-view">
+                Your cart <span class="demo-count" id="cart-count">0</span>
+            </button>
+        </nav>
+
+        <section class="demo-view" id="menu-view">
+            <div class="demo-menu" id="menu-list"></div>
+            <p class="demo-disclaimer">Demo only: orders are not saved and no payment is processed.</p>
+        </section>
+
+        <section class="demo-view" id="cart-view" hidden>
+            <div class="page-heading">
+                <p class="eyebrow">Your selection</p>
+                <h1>Your cart</h1>
+            </div>
+            <div class="card">
+                <div class="order-lines" id="cart-lines" aria-live="polite"></div>
+                <div class="summary-row"><span>Subtotal</span><strong id="cart-subtotal">₹0.00</strong></div>
+                <div class="summary-row"><span>Delivery</span><strong id="cart-delivery">₹0.00</strong></div>
+                <div class="summary-row summary-total"><span>Total</span><strong id="cart-total">₹0.00</strong></div>
+                <div class="demo-actions">
+                    <button class="button button-secondary" type="button" data-view="menu-view">Back to menu</button>
+                    <button class="button button-primary" id="checkout-button" type="button">Continue to checkout</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-view" id="checkout-view" hidden>
+            <div class="page-heading">
+                <p class="eyebrow">Delivery information</p>
+                <h1>Where should we bring it?</h1>
+            </div>
+            <form class="card" id="customer-form">
+                <div class="form-grid">
+                    <label>
+                        <span>Your name</span>
+                        <input type="text" name="customer_name" maxlength="100" autocomplete="name" required>
+                    </label>
+                    <label>
+                        <span>Phone number</span>
+                        <input type="tel" name="customer_phone" maxlength="20" autocomplete="tel"
+                               pattern="[+0-9() .-]{8,20}" title="Enter a valid phone number" required>
+                    </label>
+                    <label class="form-full">
+                        <span>Delivery address</span>
+                        <textarea name="delivery_address" rows="3" maxlength="500" autocomplete="street-address"
+                                  minlength="10" placeholder="House number, street and area" required></textarea>
+                    </label>
+                </div>
+                <div class="demo-actions">
+                    <button class="button button-secondary" type="button" data-view="cart-view">Back to cart</button>
+                    <button class="button button-primary" type="submit">Continue to payment</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="demo-view" id="payment-view" hidden>
+            <div class="page-heading">
+                <p class="eyebrow">Demo checkout</p>
+                <h1>Choose how to pay</h1>
+                <p id="payment-total"></p>
+            </div>
+            <form class="card payment-form" id="payment-form">
+                <label class="payment-option">
+                    <input type="radio" name="payment_method" value="Cash on Delivery" required>
+                    <span class="payment-symbol" aria-hidden="true">💵</span>
+                    <span class="payment-copy"><strong>Cash on Delivery</strong><small>Pay when your order arrives</small></span>
+                    <span class="radio-indicator"></span>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment_method" value="Demo UPI" required>
+                    <span class="payment-symbol" aria-hidden="true">📱</span>
+                    <span class="payment-copy"><strong>Demo UPI</strong><small>Simulated only — no UPI PIN needed</small></span>
+                    <span class="radio-indicator"></span>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment_method" value="Demo Card" required>
+                    <span class="payment-symbol" aria-hidden="true">💳</span>
+                    <span class="payment-copy"><strong>Demo Card</strong><small>Simulated only — never enter card details</small></span>
+                    <span class="radio-indicator"></span>
+                </label>
+
+                <fieldset class="demo-result" id="demo-result" hidden>
+                    <legend>Demo result</legend>
+                    <label><input type="radio" name="demo_result" value="success" checked> Simulate success</label>
+                    <label><input type="radio" name="demo_result" value="failure"> Simulate failure</label>
+                    <p class="muted small">This is a demo. Never enter card numbers, CVV or a UPI PIN.</p>
+                </fieldset>
+
+                <p class="notice notice-error" id="payment-error" role="alert" hidden></p>
+                <div class="demo-actions">
+                    <button class="button button-secondary" type="button" data-view="checkout-view">Back to details</button>
+                    <button class="button button-primary" type="submit">Place demo order</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="demo-view" id="success-view" hidden>
+            <div class="success-banner">
+                <div class="success-check" aria-hidden="true">✓</div>
+                <p class="eyebrow">Demo order complete</p>
+                <h1>Your order is in!</h1>
+                <p>No real order or payment was created.</p>
+            </div>
+            <section class="card confirmation-card">
+                <div class="confirmation-top">
+                    <div><p class="eyebrow">Demo order ID</p><h2 id="success-order-id"></h2></div>
+                    <span class="status-badge">Order Placed</span>
+                </div>
+                <div class="order-lines compact-lines" id="success-items"></div>
+                <div class="confirmation-details">
+                    <div><span class="muted">Total</span><strong id="success-total"></strong></div>
+                    <div><span class="muted">Payment method</span><strong id="success-method"></strong></div>
+                    <div><span class="muted">Payment status</span><strong id="success-payment-status"></strong></div>
+                </div>
+                <button class="button button-primary button-wide" id="new-order-button" type="button">Start another demo order</button>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">Byte Bites <span aria-hidden="true">·</span> Browser-only demonstration</footer>
+</body>
+</html>
